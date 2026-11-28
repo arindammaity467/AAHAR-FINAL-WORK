@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #12201D;
+  --color-forest-dark: #08100F;
+  --color-obsidian: #050B0A;
+  --color-forest-inset: #0D1917;
+  --color-forest-soft: #112A24;
+  --color-forest-tint: #182B27;
+  --color-forest-border: #203732;
+
+  --color-accent-copper: #E0A283;
+  --color-accent-rose: #EBB89D;
+  --color-accent-copper-hover: #EBB498;
+  --color-accent-copper-deep: #CC8968;
+  --color-accent-emerald: #1E6B58;
+  --color-accent-mint: #7AD4B9;
+
+  --color-ink: #F3F6F4;
+  --color-ink-soft: #E7EFEC;
+  --color-ink-muted: #BDD0C9;
+  --color-ink-subtle: #829B94;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-forest-dark);
+    color: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent-copper) 35%, transparent);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .type-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .type-heading-1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .type-heading-2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .type-heading-3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+
+  .type-editorial {
+    font-family: var(--font-editorial);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .type-body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .type-body-small {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .type-caption {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.025em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

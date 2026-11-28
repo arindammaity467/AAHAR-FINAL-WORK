@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: tastybites-saas
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run lint && npm test && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: tastybites-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: Restaurant Administrator
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: aahar_dining
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
