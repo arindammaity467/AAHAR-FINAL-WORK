@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[context.production.environment]
+  PORT = ""
+  ADMIN_NAME = ""
+  ADMIN_PASSWORD = ""
+  MONGODB_DB_NAME = ""
+
+[context.deploy-preview.environment]
+  PORT = ""
+  ADMIN_NAME = ""
+  ADMIN_PASSWORD = ""
+  MONGODB_DB_NAME = ""
