@@ -146,6 +146,12 @@ npm start
 
 The production server serves the built frontend and API on `PORT` (defaults to `3000`). Render supplies this port automatically.
 
+### Deploy the frontend to Netlify
+
+Netlify builds and publishes the Vite frontend only. It does not start the Express API or Socket.IO server. Use the full-stack deployment below when hosting the frontend and backend together.
+
+Production and Deploy Preview builds leave `PORT`, `ADMIN_NAME`, `ADMIN_PASSWORD`, and `MONGODB_DB_NAME` empty. These settings belong to the Express server and should be configured on the backend host, not supplied to the frontend build. Netlify secrets scanning remains enabled.
+
 ### Deploy to Render
 1. Push this project to a GitHub repository.
 2. In Render, choose **New → Blueprint**, connect the repository, and apply `render.yaml`.
